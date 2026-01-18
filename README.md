@@ -1,36 +1,112 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎯 WINGO MASTER - Smart Hybrid System
 
-## Getting Started
+Advanced prediction tool with **Gemini FREE API** + **Local Engine Fallback**
 
-First, run the development server:
+## ✨ How It Works
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+┌─────────────────────────────────────────┐
+│           SMART HYBRID FLOW             │
+└─────────────────────────────────────────┘
+                    │
+                    ▼
+        ┌──────────────────┐
+        │  Try Gemini API  │ (FREE - 1500/day)
+        └──────────────────┘
+                    │
+         ┌──────────┴──────────┐
+         │                     │
+    ✅ SUCCESS            ❌ QUOTA/ERROR
+         │                     │
+         ▼                     ▼
+   Use Gemini AI        Use Local Engine
+    Prediction         (100% Offline)
+         │                     │
+         └──────────┬──────────┘
+                    │
+                    ▼
+            Show to User
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🆓 Gemini FREE Tier
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Feature | Limit |
+|---------|-------|
+| Daily Requests | **1,500/day** |
+| Per Minute | 15 requests |
+| Cost | **$0 FREE** |
+| Credit Card | ❌ Not needed |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🚀 Setup (3 Steps)
 
-## Learn More
+### Step 1: Install
+```bash
+npm install
+```
 
-To learn more about Next.js, take a look at the following resources:
+### Step 2: Get FREE Gemini API Key
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Go to: **https://aistudio.google.com/apikey**
+2. Sign in with Google account
+3. Click **"Create API Key"**
+4. Copy the key
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Step 3: Add API Key
 
-## Deploy on Vercel
+Edit `.env.local`:
+```env
+GEMINI_API_KEY=AIzaSy...your_key_here
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Step 4: Run
+```bash
+npm run dev
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open: **http://localhost:3000**
+
+## 📁 Project Structure
+
+```
+app/
+├── api/
+│   └── predict/
+│       └── route.ts    ← Gemini API + Fallback logic
+├── globals.css
+├── layout.tsx
+└── page.tsx            ← Main UI
+```
+
+## 🔄 Auto-Fallback System
+
+| Situation | What Happens |
+|-----------|--------------|
+| Normal | Uses Gemini AI (FREE) |
+| Quota exceeded | Auto-switches to Local Engine |
+| API error | Uses Local Engine |
+| No API key | Uses Local Engine |
+| Next day | Auto-recovers to Gemini |
+
+## 🧠 Local Pattern Engine
+
+When Gemini unavailable, Local Engine uses:
+- **Streak Analysis** - Detects consecutive patterns
+- **Oscillation Detection** - Alternating BIG/SMALL
+- **Mean Reversion** - Cluster analysis
+- **100% Offline** - No internet needed
+
+## 🎮 How to Use
+
+1. Open **LIVE FEED** tab to watch game
+2. Note the result number (0-9)
+3. Click the number button
+4. Press **SYNC & PREDICT**
+5. Get AI prediction for next round
+
+## ⚠️ Disclaimer
+
+For educational purposes only. Gambling outcomes are random.
+
+---
+
+**Made with ❤️ | Gemini FREE + Smart Fallback**
